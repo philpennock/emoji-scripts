@@ -42,7 +42,7 @@ requires=["uv_build>=0.10.0,<0.15"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = ["animation"]
+module-name = ["animation", "diagnostics"]
 module-root = ""
 
 [tool.uv]

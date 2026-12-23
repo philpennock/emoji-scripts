@@ -1,6 +1,8 @@
 emoji scripts
 =============
 
+[![PyPI](https://img.shields.io/pypi/v/emoji-scripts)](https://pypi.org/project/emoji-scripts/)
+
 Tools for making or working with emojis, where emoji is used in the Slack
 sense: short-code named images, up to 128x128px, intended for communication.
 Not, directly, Unicode emoji code-points.
@@ -9,9 +11,11 @@ Creation of emojis, editing, uploading, syncing, whatever.
 
 ## Tools / Scripts
 
-| Name     | Purpose                                            |
-| -------- | -------------------------------------------------- |
-| waveflag | create animated emoji with a waving-in-wind effect |
+| Name      | Purpose                                                           |
+| --------- | ----------------------------------------------------------------- |
+| waveflag  | create animated emoji with a waving-in-wind effect                |
+| sparkle   | add animated sparkle effects to a still or animated image         |
+| apng-info | diagnostic: show the frame structure of APNG (animated PNG) files |
 
 ## Using
 
@@ -29,6 +33,13 @@ uv tool run --from emoji-scripts waveflag \
   --fireworks --border-color=none flag-us-pa.png waving-us-pa.gif
 ```
 
+Or to add sparkles to an existing image, still or animated:
+
+```sh
+uv tool run --from emoji-scripts sparkle \
+  --style=shimmer bread.png sparkly-bread.gif
+```
+
 Other language ecosystems will be addressed as they arise.
 
 For scripts, you should always be able to invoke directly from inside this
@@ -37,6 +48,8 @@ independently, without installing.
 
 ```sh
 uv run --script animation/waveflag.py --help
+uv run --script animation/sparkle.py --help
+uv run --script diagnostics/apng_info.py --help
 ```
 
 Or you can install the script globally, using the package manager of your
@@ -66,8 +79,6 @@ For Python: please include PEP 723 metadata inline in the script, so that it
 can be invoked without requiring that people install everything in this
 collection.  But do also ensure that you have a `main()` function which can be
 used as an entrypoint for when people _do_ install all these scripts.
-
-(He says, when there's so far 1 script).
 
 There's an `.editorconfig` file to try to get things somewhat consistent.
 
